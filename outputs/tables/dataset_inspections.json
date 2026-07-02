@@ -1,0 +1,115 @@
+{
+    "historical_data": {
+        "shape": [
+            211224,
+            16
+        ],
+        "columns": [
+            "Account",
+            "Coin",
+            "Execution Price",
+            "Size Tokens",
+            "Size USD",
+            "Side",
+            "Timestamp IST",
+            "Start Position",
+            "Direction",
+            "Closed PnL",
+            "Transaction Hash",
+            "Order ID",
+            "Crossed",
+            "Fee",
+            "Trade ID",
+            "Timestamp"
+        ],
+        "missing_values": {
+            "Account": 0,
+            "Coin": 0,
+            "Execution Price": 0,
+            "Size Tokens": 0,
+            "Size USD": 0,
+            "Side": 0,
+            "Timestamp IST": 0,
+            "Start Position": 0,
+            "Direction": 0,
+            "Closed PnL": 0,
+            "Transaction Hash": 0,
+            "Order ID": 0,
+            "Crossed": 0,
+            "Fee": 0,
+            "Trade ID": 0,
+            "Timestamp": 0
+        },
+        "duplicates": 0,
+        "dtypes": {
+            "Account": "object",
+            "Coin": "object",
+            "Execution Price": "float64",
+            "Size Tokens": "float64",
+            "Size USD": "float64",
+            "Side": "object",
+            "Timestamp IST": "object",
+            "Start Position": "float64",
+            "Direction": "object",
+            "Closed PnL": "float64",
+            "Transaction Hash": "object",
+            "Order ID": "int64",
+            "Crossed": "bool",
+            "Fee": "float64",
+            "Trade ID": "float64",
+            "Timestamp": "float64"
+        },
+        "numeric_columns": [
+            "Execution Price",
+            "Size Tokens",
+            "Size USD",
+            "Start Position",
+            "Closed PnL",
+            "Order ID",
+            "Fee",
+            "Trade ID",
+            "Timestamp"
+        ],
+        "categorical_columns": [
+            "Account",
+            "Coin",
+            "Side",
+            "Timestamp IST",
+            "Direction",
+            "Transaction Hash"
+        ]
+    },
+    "fear_greed_index": {
+        "shape": [
+            2644,
+            4
+        ],
+        "columns": [
+            "timestamp",
+            "value",
+            "classification",
+            "date"
+        ],
+        "missing_values": {
+            "timestamp": 0,
+            "value": 0,
+            "classification": 0,
+            "date": 0
+        },
+        "duplicates": 0,
+        "dtypes": {
+            "timestamp": "int64",
+            "value": "int64",
+            "classification": "object",
+            "date": "object"
+        },
+        "numeric_columns": [
+            "timestamp",
+            "value"
+        ],
+        "categorical_columns": [
+            "classification",
+            "date"
+        ]
+    }
+}

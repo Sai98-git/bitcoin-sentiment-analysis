@@ -1,0 +1,59 @@
+======================================================================
+                 STATISTICAL HYPOTHESIS TESTING REPORT                
+======================================================================
+
+--- 1. ASSUMPTION TESTING: EQUAL VARIANCE (Levene's Test) ---
+Assumptions:
+  - Null Hypothesis (H0): Group variances are equal (homoscedasticity).
+  - Alternative Hypothesis (H1): At least one group variance is different.
+
+Closed PnL Levene Test statistic: 8.8542, p-value: 3.8191e-07
+  Result: REJECT H0. Closed PnL variances are significantly different across sentiments.
+  Implication: Use Welch's ANOVA or non-parametric tests rather than standard ANOVA.
+
+Leverage Levene Test statistic: 2353.5985, p-value: 0.0000e+00
+  Result: REJECT H0. Leverage variances are significantly different across sentiments.
+
+--- 2. ASSUMPTION TESTING: NORMALITY ---
+Note on Normality:
+  Realized PnL distributions are notoriously fat-tailed and skewed in cryptocurrency trading.
+  While standard Shapiro-Wilk testing on the full dataset (n > 200k) will reject normality 
+  due to large sample size sensitivity, we invoke the Central Limit Theorem (CLT) to justify 
+  using parametric tests for sample means. We also run non-parametric alternatives 
+  (Kruskal-Wallis, Mann-Whitney U) that do not assume normality to verify our findings.
+
+--- 3. COMPARISON OF MEANS/MEDIANS ACROSS ALL GROUPS ---
+Tests:
+  - One-Way ANOVA (Parametric: compares means)
+  - Kruskal-Wallis Test (Non-parametric: compares median ranks)
+
+Closed PnL Comparison:
+  - One-way ANOVA: F-value = 8.9020, p-value = 3.4885e-07
+  - Kruskal-Wallis H-test: H-value = 1225.3291, p-value = 5.1417e-264
+  Result: Significant differences exist in trader PnL across sentiment levels.
+
+Leverage Comparison:
+  - One-way ANOVA: F-value = 4551.7819, p-value = 0.0000e+00
+  - Kruskal-Wallis H-test: H-value = 18100.4551, p-value = 0.0000e+00
+  Result: Significant differences exist in trader leverage across sentiment levels.
+
+--- 4. PAIRWISE COMPARISONS (Specific Sentiment Classes) ---
+Pairwise comparison of Closed PnL for [Extreme Fear] vs [Extreme Greed]:
+  - Welch's T-Test: t-statistic = -3.8512, p-value = 1.1778e-04
+  - Mann-Whitney U Test: U-statistic = 379741541.0, p-value = 9.7385e-133
+  Verdict: Means are SIGNIFICANT, Medians/Distributions are SIGNIFICANT
+
+Pairwise comparison of Leverage for [Extreme Fear] vs [Extreme Greed]:
+  - Welch's T-Test: t-statistic = -109.8430, p-value = 0.0000e+00
+  - Mann-Whitney U Test: U-statistic = 236731192.5, p-value = 0.0000e+00
+  Verdict: Means are SIGNIFICANT, Medians/Distributions are SIGNIFICANT
+
+Pairwise comparison of Closed PnL for [Fear] vs [Greed]:
+  - Welch's T-Test: t-statistic = 1.7127, p-value = 8.6764e-02
+  - Mann-Whitney U Test: U-statistic = 1643211163.5, p-value = 2.5072e-68
+  Verdict: Means are NOT SIGNIFICANT, Medians/Distributions are SIGNIFICANT
+
+Pairwise comparison of Leverage for [Fear] vs [Greed]:
+  - Welch's T-Test: t-statistic = -83.4338, p-value = 0.0000e+00
+  - Mann-Whitney U Test: U-statistic = 1093419925.5, p-value = 0.0000e+00
+  Verdict: Means are SIGNIFICANT, Medians/Distributions are SIGNIFICANT
